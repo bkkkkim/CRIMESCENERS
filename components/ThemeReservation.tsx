@@ -79,7 +79,7 @@ const ThemeReservation = () => {
 
     const dateObj = new Date(selectedDate);
     dateObj.setHours(0, 0, 0, 0);
-    const isWeekend = isWeekendOrHoliday(dateObj);
+    const isWeekend = isWeekendOrHoliday(selectedDate);
 
     const times = new Set<string>();
 
@@ -168,7 +168,7 @@ const ThemeReservation = () => {
         }
 
         // Check if theme has the selected time slot
-        const isWeekend = isWeekendOrHoliday(new Date(selectedDate));
+        const isWeekend = isWeekendOrHoliday(selectedDate);
         let baseSlots: string[] = [];
         if (theme.useSeparateWeekdaySlots) {
           baseSlots = isWeekend ? (theme.customSlots || []) : (theme.weekdaySlots || []);

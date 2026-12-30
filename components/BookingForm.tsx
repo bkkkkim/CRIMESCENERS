@@ -100,7 +100,7 @@ const BookingForm = () => {
   const bookedCount = existingBookings.reduce((sum, b) => sum + b.participantCount, 0);
   const remainingCapacity = Math.max(0, theme.maxPlayers - bookedCount);
 
-  const isWeekend = date ? isWeekendOrHoliday(new Date(date)) : false;
+  const isWeekend = date ? isWeekendOrHoliday(date) : false;
   let baseSlots: string[] = [];
   if (theme.useSeparateWeekdaySlots) {
     baseSlots = isWeekend ? (theme.customSlots || []) : (theme.weekdaySlots || []);
